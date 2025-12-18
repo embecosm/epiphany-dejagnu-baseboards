@@ -14,9 +14,7 @@ setup_sim epiphany
 
 # Simulate with lots of memory. Use separate regions for stack, heap, and data.
 set gdbandsimoptions "\
-    --memory-region 0x10000000,256MB \
-    --memory-region 0x30000000,32MB \
-    --memory-region 0x40000000,32MB \
+    --memory-region 0x80000000,256MB \
     --e-external-fetch \
     --e-core-mem 1MB"
 set_board_info gdb,target_sim_options "$gdbandsimoptions"
@@ -62,7 +60,7 @@ set_board_info ldflags "[libgloss_link_flags] [newlib_link_flags]"
 set_board_info sim,ldflags "-Ttext=0x0 --defsym=__stack=0x7ff0"
 
 # No linker script for this board.
-set_board_info ldscript "-T[file dirname [info script]]/sim.ldf"
+set_board_info ldscript ""
 
 # set_board_info target "epiphany"
 
